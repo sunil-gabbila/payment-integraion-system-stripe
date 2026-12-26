@@ -1,37 +1,31 @@
 package com.hulkhiretech.payment.controller;
 
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.concurrent.atomic.AtomicInteger;
+import com.hulkhiretech.payment.service.interfaces.AdditionService;
 
-@Slf4j
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
 @RestController
-@RequestMapping("/add")
+@Slf4j
+@RequiredArgsConstructor
 public class AdditionController {
 
-    private final AtomicInteger latestSum = new AtomicInteger();
+    private final AdditionService additionService;
 
-    @PostMapping
-    public int add(@RequestParam int val1, @RequestParam int val2) {
-        log.info("POST add request received: val1={}, val2={}", val1, val2);
-        int sumResult = val1 + val2;
-        latestSum.set(sumResult);
-        log.info("POST add result: {}", sumResult);
-
-        return sumResult;
-    }
-
-    @GetMapping
-    public int retrieve() {
-        int updatedData = latestSum.get();
-        log.info("GET retrieve result: {}", updatedData);
-
-        return updatedData;
+    @PostMapping("/calculate")
+    public int calculate(
+            @RequestParam String operation,
+            @RequestParam int val1,
+            @RequestParam int val2) {
+        log.info("POST calculate request received: operation={}, val1={}, val2={}",
+                operation, val1, val2);
+        int result = additionService.calculate(operation, val1, val2);
+        log.info("POST calculate result: {}", result);
+        return result;
     }
 }
  
