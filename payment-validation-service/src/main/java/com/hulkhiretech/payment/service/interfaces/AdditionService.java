@@ -18,6 +18,8 @@ public interface AdditionService {
 
     int calculate(ArithmeticOperation operation, int val1, int val2);
 
+    int getLatestValue();
+
     int getLatestResult();
 
     int getLatestSum();

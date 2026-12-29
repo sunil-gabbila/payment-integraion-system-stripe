@@ -2,6 +2,8 @@ package com.hulkhiretech.payment.exception;
 
 import org.springframework.http.HttpStatus;
 
+import com.hulkhiretech.payment.constant.ErrorCodeEnum;
+
 import lombok.Getter;
 
 @Getter
@@ -16,5 +18,9 @@ public class CalculationException extends RuntimeException {
         this.errorCode = errorCode;
         this.errorMessage = errorMessage;
         this.httpStatus = httpStatus;
+    }
+
+    public CalculationException(ErrorCodeEnum errorDetails) {
+        this(errorDetails.getErrorCode(), errorDetails.getErrorMessage(), errorDetails.getHttpStatus());
     }
 }
