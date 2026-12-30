@@ -5,13 +5,24 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.hulkhiretech.payment.service.interfaces.PaymentService;
+
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
 @RestController
+@RequiredArgsConstructor
 public class PaymentController {
+
+    private final PaymentService paymentService;
 
     @PostMapping("/v1/payments")
     public String createPayment(
             @RequestHeader("HMAC-Signature") String hmacSignature,
             @RequestBody String requestBody) {
-        return "Payment created successfully";
+        log.info("Creating payment with HMAC signature: {}", hmacSignature);
+        return paymentService.createPayment(hmacSignature, requestBody);
     }
+
 }
