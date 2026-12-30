@@ -9,14 +9,31 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(CalculationException.class)
-    public ResponseEntity<CalculationException> handleCalculationException(
+    public ResponseEntity<ErrorResponse> handleCalculationException(
             CalculationException exception) {
-        return ResponseEntity.status(exception.getHttpStatus()).body(exception);
+        ErrorResponse response = new ErrorResponse(
+                exception.getErrorCode(),
+                exception.getErrorMessage());
+        return ResponseEntity.status(exception.getHttpStatus()).body(response);
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<String> handleException(Exception exception) {
-        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-                .body(exception.getMessage());
+    public ResponseEntity<ErrorResponse> handleException(Exception exception) {
+        HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
+        ErrorResponse response = new ErrorResponse(
+            "INTERNAL_SERVER_ERROR",
+            exception.getMessage()
+        );
+        return ResponseEntity.status(status).body(response);
     }
+
+    @ExceptionHandler(PaymentValidationException.class)
+    public ResponseEntity<ErrorResponse> handlePaymentValidationException(
+            PaymentValidationException exception) {
+        ErrorResponse response = new ErrorResponse(
+                exception.getErrorCode(),
+                exception.getErrorMessage());
+        return ResponseEntity.status(exception.getHttpStatus()).body(response);
+    }
+
 }

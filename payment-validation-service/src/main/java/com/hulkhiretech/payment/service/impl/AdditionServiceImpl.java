@@ -2,6 +2,7 @@ package com.hulkhiretech.payment.service.impl;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -32,7 +33,7 @@ public class AdditionServiceImpl implements AdditionService {
             throw new CalculationException(
                 errorDetails.getErrorCode(),
                 errorDetails.getErrorMessage(),
-                errorDetails.getHttpStatus()
+                HttpStatus.INTERNAL_SERVER_ERROR
             );
         }
     }
@@ -52,7 +53,7 @@ public class AdditionServiceImpl implements AdditionService {
             throw new CalculationException(
                 errorDetails.getErrorCode(),
                 errorDetails.getErrorMessage(),
-                errorDetails.getHttpStatus()
+                HttpStatus.INTERNAL_SERVER_ERROR
             );
         }
     }
@@ -72,7 +73,7 @@ public class AdditionServiceImpl implements AdditionService {
             throw new CalculationException(
                 errorDetails.getErrorCode(),
                 errorDetails.getErrorMessage(),
-                errorDetails.getHttpStatus()
+                HttpStatus.INTERNAL_SERVER_ERROR
             );
         }
     }
@@ -85,7 +86,7 @@ public class AdditionServiceImpl implements AdditionService {
                 throw new CalculationException(
                     errorDetails.getErrorCode(),
                     errorDetails.getErrorMessage(),
-                    errorDetails.getHttpStatus()
+                    HttpStatus.BAD_REQUEST
                 );
             }
 
@@ -101,7 +102,7 @@ public class AdditionServiceImpl implements AdditionService {
             throw new CalculationException(
                 errorDetails.getErrorCode(),
                 errorDetails.getErrorMessage(),
-                errorDetails.getHttpStatus()
+                HttpStatus.INTERNAL_SERVER_ERROR
             );
         }
     }
@@ -117,7 +118,7 @@ public class AdditionServiceImpl implements AdditionService {
                 throw new CalculationException(
                     errorDetails.getErrorCode(),
                     errorDetails.getErrorMessage(),
-                    errorDetails.getHttpStatus()
+                    HttpStatus.BAD_REQUEST
                 );
             }
 
@@ -133,7 +134,7 @@ public class AdditionServiceImpl implements AdditionService {
             throw new CalculationException(
                 errorDetails.getErrorCode(),
                 errorDetails.getErrorMessage(),
-                errorDetails.getHttpStatus()
+                HttpStatus.INTERNAL_SERVER_ERROR
             );
         }
     }
@@ -146,7 +147,7 @@ public class AdditionServiceImpl implements AdditionService {
                 throw new CalculationException(
                     errorDetails.getErrorCode(),
                     errorDetails.getErrorMessage(),
-                    errorDetails.getHttpStatus()
+                    HttpStatus.BAD_REQUEST
                 );
             }
 
@@ -185,7 +186,7 @@ public class AdditionServiceImpl implements AdditionService {
                     throw new CalculationException(
                         errorDetails.getErrorCode(),
                         errorDetails.getErrorMessage(),
-                        errorDetails.getHttpStatus()
+                        HttpStatus.BAD_REQUEST
                     );
             }
         } catch (CalculationException exception) {
@@ -196,7 +197,7 @@ public class AdditionServiceImpl implements AdditionService {
             throw new CalculationException(
                 errorDetails.getErrorCode(),
                 errorDetails.getErrorMessage(),
-                errorDetails.getHttpStatus()
+                HttpStatus.INTERNAL_SERVER_ERROR
             );
         }
     }
@@ -209,7 +210,7 @@ public class AdditionServiceImpl implements AdditionService {
                 throw new CalculationException(
                     errorDetails.getErrorCode(),
                     errorDetails.getErrorMessage(),
-                    errorDetails.getHttpStatus()
+                    HttpStatus.BAD_REQUEST
                 );
             }
 
@@ -229,7 +230,7 @@ public class AdditionServiceImpl implements AdditionService {
                     throw new CalculationException(
                         errorDetails.getErrorCode(),
                         errorDetails.getErrorMessage(),
-                        errorDetails.getHttpStatus()
+                        HttpStatus.BAD_REQUEST
                     );
             }
         } catch (CalculationException exception) {
@@ -240,7 +241,7 @@ public class AdditionServiceImpl implements AdditionService {
             throw new CalculationException(
                 errorDetails.getErrorCode(),
                 errorDetails.getErrorMessage(),
-                errorDetails.getHttpStatus()
+                HttpStatus.INTERNAL_SERVER_ERROR
             );
         }
     }
@@ -257,7 +258,7 @@ public class AdditionServiceImpl implements AdditionService {
             throw new CalculationException(
                 errorDetails.getErrorCode(),
                 errorDetails.getErrorMessage(),
-                errorDetails.getHttpStatus()
+                HttpStatus.INTERNAL_SERVER_ERROR
             );
         }
     }
@@ -276,7 +277,7 @@ public class AdditionServiceImpl implements AdditionService {
             throw new CalculationException(
                 errorDetails.getErrorCode(),
                 errorDetails.getErrorMessage(),
-                errorDetails.getHttpStatus()
+                HttpStatus.INTERNAL_SERVER_ERROR
             );
         }
     }
@@ -293,7 +294,7 @@ public class AdditionServiceImpl implements AdditionService {
             throw new CalculationException(
                 errorDetails.getErrorCode(),
                 errorDetails.getErrorMessage(),
-                errorDetails.getHttpStatus()
+                HttpStatus.INTERNAL_SERVER_ERROR
             );
         }
     }
