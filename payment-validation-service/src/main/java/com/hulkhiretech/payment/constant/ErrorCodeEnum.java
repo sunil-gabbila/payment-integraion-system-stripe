@@ -1,8 +1,5 @@
 package com.hulkhiretech.payment.constant;
 
-import lombok.Getter;
-
-@Getter
 public enum ErrorCodeEnum {
 
     CALCULATION_FAILED("1001", "Calculation failed"),
@@ -19,5 +16,13 @@ public enum ErrorCodeEnum {
     ErrorCodeEnum(String errorCode, String errorMessage) {
         this.errorCode = errorCode;
         this.errorMessage = errorMessage;
+    }
+
+    public String getErrorCode() {
+        return errorCode;
+    }
+
+    public String getErrorMessage() {
+        return errorMessage;
     }
 }

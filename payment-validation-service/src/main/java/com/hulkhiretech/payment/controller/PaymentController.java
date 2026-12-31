@@ -21,7 +21,8 @@ public class PaymentController {
     public String createPayment(
             @RequestHeader("HMAC-Signature") String hmacSignature,
             @RequestBody String requestBody) {
-        log.info("Creating payment with HMAC signature: {}", hmacSignature);
+        log.info("Incoming Hmac-Signature {}", hmacSignature);
+        log.info("Incoming RequestBody: {}", requestBody);
         return paymentService.createPayment(hmacSignature, requestBody);
     }
 

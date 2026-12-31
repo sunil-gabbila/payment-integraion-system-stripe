@@ -17,7 +17,10 @@ import com.hulkhiretech.payment.constant.ErrorCodeEnum;
 import com.hulkhiretech.payment.exception.PaymentValidationException;
 import com.hulkhiretech.payment.service.interfaces.HmacService;
 
+import lombok.extern.slf4j.Slf4j;
+
 @Service
+@Slf4j
 public class HmcServiceImpl implements HmacService {
 
     @Value("${mysecretKey}")
@@ -31,7 +34,9 @@ public class HmcServiceImpl implements HmacService {
                     secretKey.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
             mac.init(keySpec);
             byte[] signature = mac.doFinal(requestBody.getBytes(StandardCharsets.UTF_8));
-            return HexFormat.of().formatHex(signature);
+            String hmacSignature = HexFormat.of().formatHex(signature);
+            log.info("Generated Hmac-Sign: {}", hmacSignature);
+            return hmacSignature;
         } catch (NoSuchAlgorithmException | InvalidKeyException exception) {
             ErrorCodeEnum error = ErrorCodeEnum.HMAC_GENERATION_FAILED;
             throw new PaymentValidationException(
