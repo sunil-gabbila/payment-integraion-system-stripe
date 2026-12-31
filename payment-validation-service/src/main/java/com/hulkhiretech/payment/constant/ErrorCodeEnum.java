@@ -8,7 +8,8 @@ public enum ErrorCodeEnum {
     DIVISION_BY_ZERO("1004", "Division by zero is not allowed"),
     POWER_OUT_OF_RANGE("1005", "Power result is outside the supported integer range"),
     INVALID_HMAC_SIGNATURE("1006", "Invalid HMAC signature"),
-    HMAC_GENERATION_FAILED("1007", "Unable to generate HMAC signature");
+    HMAC_GENERATION_FAILED("1007", "Unable to generate HMAC signature"),
+    JSON_FORMATTING_FAILED("1008", "JSON formatting failed");
 
     private final String errorCode;
     private final String errorMessage;

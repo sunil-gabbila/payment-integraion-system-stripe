@@ -1,31 +1,59 @@
 package com.hulkhiretech.payment.util;
 
+import java.util.LinkedHashMap;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Component;
+
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.MapperFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import com.hulkhiretech.payment.constant.ErrorCodeEnum;
+import com.hulkhiretech.payment.exception.PaymentValidationException;
 
+import lombok.extern.slf4j.Slf4j;
+
+@Slf4j
+@Component
 public final class JsonUtil {
-    private static final ObjectMapper OBJECT_MAPPER = new ObjectMapper()
-            .configure(SerializationFeature.ORDER_MAP_ENTRIES_BY_KEYS, true)
-            .configure(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY, true);
-
-    private JsonUtil() {
+    
+    private final ObjectMapper objectMapper;
+    private JsonUtil(ObjectMapper objectMapper) {
+        this.objectMapper = objectMapper;
     }
 
-    public static String toCanonicalJson(Object value) {
+    public String convertObjectToJson(Object object) {
         try {
-            return OBJECT_MAPPER.writeValueAsString(value);
-        } catch (JsonProcessingException exception) {
-            throw new IllegalArgumentException("Unable to serialize value to canonical JSON", exception);
+            if (object instanceof String json) {
+                Object parsedObject = objectMapper.readValue(json, Object.class);
+                return objectMapper.writeValueAsString(parsedObject);
+            }
+            return objectMapper.writeValueAsString(object);
+        } catch (JsonProcessingException e) {
+            ErrorCodeEnum error = ErrorCodeEnum.JSON_FORMATTING_FAILED;
+            throw new PaymentValidationException(
+                    error.getErrorCode(),
+                    error.getErrorMessage(),
+                    HttpStatus.BAD_REQUEST
+            );
         }
     }
 
-    public static <T> T fromCanonicalJson(String json, Class<T> type) {
+    @SuppressWarnings("unchecked")
+    public static String prepareFormattedJson(String body, ObjectMapper objectMapper) {
+        if (body == null || body.isBlank()) {
+            return "";
+        }
         try {
-            return OBJECT_MAPPER.readValue(json, type);
-        } catch (JsonProcessingException exception) {
-            throw new IllegalArgumentException("Unable to deserialize canonical JSON", exception);
+            LinkedHashMap<String, Object> map =
+                    objectMapper.readValue(body, LinkedHashMap.class);
+            return objectMapper.writeValueAsString(map);
+        } catch (JsonProcessingException e) {
+            ErrorCodeEnum error = ErrorCodeEnum.JSON_FORMATTING_FAILED;
+            throw new PaymentValidationException(
+                    error.getErrorCode(),
+                    error.getErrorMessage(),
+                    HttpStatus.BAD_REQUEST
+            );
         }
     }
 }
