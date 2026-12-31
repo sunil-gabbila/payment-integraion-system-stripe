@@ -57,9 +57,10 @@ public class HmcServiceImpl implements HmacService {
 
     @Override
     public void validateHmacSignature(String hmacSignature, String requestBody) {
-        
         log.info("Service Layer Recived the RequestBody : {}", requestBody);
-        String expectedSignature = generateHmacSignature(requestBody);
+        String canonicalJsonString = jsonUtil.convertObjectToJson(requestBody);
+        log.info("Converted JsonString :{}", canonicalJsonString);
+        String expectedSignature = generateHmacSignature(canonicalJsonString);
         boolean signaturesMatch = hmacSignature != null
                 && MessageDigest.isEqual(
                         expectedSignature.getBytes(StandardCharsets.UTF_8),
